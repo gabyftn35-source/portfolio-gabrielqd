@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriel Gaignet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Unbounded:wght@200;300;400;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ROOT & RESET
+============================================================ */
+:root {
+  --cream:  #f4ece0;
+  --dark:   #120900;
+  --orange: #e8530a;
+  --amber:  #c97a12;
+  --gold:   #e8a820;
+  --burnt:  #8b3a08;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* grain */
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+background-size:180px 180px;}
+
+/* ============================================================
+   CURSOR — dot only, no lag
+============================================================ */
+#cur{width:8px;height:8px;background:var(--orange);border-radius:50%;
+position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+transform:translate(-50%,-50%);}
+/* scale on hover via JS only, no CSS transition on position */
+
+/* ============================================================
+   PAGES
+============================================================ */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ============================================================
+   NAV
+============================================================ */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;
+display:flex;justify-content:space-between;align-items:center;
+padding:1.6rem 3.5rem;
+transition:background .35s;}
+
+/* default (light bg pages) */
+nav{--nav-c:var(--dark);}
+/* dark bg pages */
+nav.nav-light{--nav-c:#f4ece0;}
+
+.nav-logo{font-family:'Unbounded',sans-serif;font-size:.7rem;font-weight:700;
+letter-spacing:.12em;text-transform:uppercase;color:var(--nav-c);text-decoration:none;
+cursor:none;transition:color .35s;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:400;
+letter-spacing:.14em;text-transform:uppercase;color:var(--nav-c);text-decoration:none;
+cursor:none;opacity:.5;transition:opacity .25s,color .35s;}
+.nav-links a:hover{opacity:1;}
+/* back button */
+.nav-back{font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:400;
+letter-spacing:.14em;text-transform:uppercase;color:var(--nav-c);background:none;border:none;
+cursor:none;opacity:.5;transition:opacity .25s,color .35s;display:flex;align-items:center;gap:.5rem;}
+.nav-back:hover{opacity:1;}
+
+/* ============================================================
+   ██  HOME PAGE
+============================================================ */
+#page-home{}
+
+/* ----- HERO ----- */
+#hero{min-height:100vh;display:flex;flex-direction:column;
+justify-content:flex-end;padding:0 3.5rem 3.5rem;position:relative;overflow:hidden;}
+
+/* GG parallax logo */
+#gg-logo{position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+font-family:'Playfair Display',serif;
+font-size:clamp(18rem,36vw,34rem);font-weight:900;font-style:italic;
+color:rgba(232,83,10,.07);
+-webkit-text-stroke:2px rgba(232,83,10,.32);
+pointer-events:none;z-index:1;
+white-space:nowrap;line-height:1;letter-spacing:-.05em;
+will-change:transform;}
+
+/* hero content */
+.hero-meta{position:relative;z-index:2;
+display:flex;justify-content:space-between;align-items:flex-end;
+margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s .2s ease forwards;}
+.hero-meta-left{display:flex;flex-direction:column;gap:.4rem;}
+.hero-meta-item{font-family:'Unbounded',sans-serif;font-size:.58rem;font-weight:400;
+letter-spacing:.18em;text-transform:uppercase;color:rgba(18,9,0,.4);}
+.hero-meta-item span{color:var(--orange);}
+.hero-meta-right{text-align:right;}
+.hero-meta-right p{font-family:'Unbounded',sans-serif;font-size:.58rem;
+font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:rgba(18,9,0,.4);}
+
+.hero-name-block{position:relative;z-index:2;
+opacity:0;animation:fadeUp .9s .45s ease forwards;}
+.hero-name{font-family:'Playfair Display',serif;
+font-size:clamp(5.5rem,14vw,13.5rem);font-weight:900;
+line-height:.88;letter-spacing:-.04em;}
+.hero-name .line2{font-style:italic;color:var(--orange);}
+
+.hero-bottom{position:relative;z-index:2;
+display:flex;justify-content:space-between;align-items:flex-end;
+margin-top:2rem;opacity:0;animation:fadeUp .9s .7s ease forwards;}
+.hero-desc{font-family:'DM Sans',sans-serif;font-size:clamp(.85rem,1.2vw,1rem);
+font-style:italic;color:rgba(18,9,0,.5);max-width:380px;line-height:1.75;}
+.hero-cta{display:flex;align-items:center;gap:1rem;}
+.hero-cta-line{width:50px;height:1px;background:var(--orange);opacity:.5;}
+.hero-cta-txt{font-family:'Unbounded',sans-serif;font-size:.56rem;
+font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(18,9,0,.35);}
+
+/* ----- MARQUEE ----- */
+.marquee-strip{background:var(--orange);overflow:hidden;padding:.9rem 0;}
+.marquee-track{display:flex;gap:2.5rem;white-space:nowrap;
+animation:ticker 22s linear infinite;width:max-content;}
+.m-item{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;
+color:var(--cream);flex-shrink:0;}
+.m-dot{color:rgba(245,237,224,.4);}
+
+/* ----- ABOUT STRIP ----- */
+.about-strip{display:grid;grid-template-columns:1fr 2fr;
+gap:0;border-top:1.5px solid rgba(18,9,0,.1);
+border-bottom:1.5px solid rgba(18,9,0,.1);padding:4rem 3.5rem;}
+.as-label{font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:400;
+letter-spacing:.2em;text-transform:uppercase;color:var(--orange);
+display:flex;align-items:center;gap:.7rem;}
+.as-label::before{content:'ABOUT /';font-size:.55rem;}
+.as-text{font-family:'Playfair Display',serif;
+font-size:clamp(1.3rem,2.2vw,2rem);font-weight:400;font-style:italic;
+line-height:1.5;color:var(--dark);}
+.as-text em{color:var(--orange);}
+
+/* ----- PROJECTS LIST ----- */
+.projects-section{padding:4rem 3.5rem;}
+.ps-header{display:flex;align-items:center;gap:1rem;margin-bottom:3rem;}
+.ps-header-label{font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:400;
+letter-spacing:.2em;text-transform:uppercase;color:var(--orange);}
+.ps-header-label::before{content:'SELECTED PROJECTS /';}
+.ps-header-line{flex:1;height:1px;background:rgba(18,9,0,.12);}
+
+.proj-list{display:flex;flex-direction:column;gap:0;
+border-top:1.5px solid rgba(18,9,0,.1);}
+.proj-item{display:grid;grid-template-columns:60px 1fr auto 80px;
+align-items:center;gap:2rem;padding:2.2rem 0;
+border-bottom:1.5px solid rgba(18,9,0,.08);
+cursor:none;transition:background .25s;text-decoration:none;color:inherit;
+position:relative;overflow:hidden;}
+.proj-item::before{content:'';position:absolute;left:0;top:0;bottom:0;
+width:3px;background:var(--orange);transform:scaleY(0);transition:transform .3s;}
+.proj-item:hover{background:rgba(232,83,10,.035);}
+.proj-item:hover::before{transform:scaleY(1);}
+.proj-item:hover .pi-arrow{transform:translate(4px,-4px);color:var(--orange);}
+.pi-num{font-family:'Playfair Display',serif;font-style:italic;
+font-size:1rem;color:rgba(18,9,0,.2);}
+.pi-name{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;
+font-size:clamp(1.5rem,2.8vw,2.4rem);line-height:1;}
+.pi-tags{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end;}
+.pi-tag{font-family:'Unbounded',sans-serif;font-size:.5rem;font-weight:400;
+letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;
+border:1px solid rgba(18,9,0,.18);color:rgba(18,9,0,.45);}
+.pi-arrow{font-size:1.2rem;color:rgba(18,9,0,.25);transition:all .3s;}
+
+/* ----- MARQUEE BIG ----- */
+.marquee-big{overflow:hidden;border-top:1.5px solid rgba(18,9,0,.08);}
+.marquee-big-track{display:flex;white-space:nowrap;
+animation:ticker 28s linear infinite;width:max-content;}
+.mb-item{font-family:'Playfair Display',serif;font-size:clamp(4rem,8vw,7rem);
+font-weight:900;font-style:italic;color:transparent;
+-webkit-text-stroke:1.2px rgba(232,83,10,.28);padding:0 2rem;line-height:1.15;}
+.mb-item.solid{color:var(--orange);-webkit-text-stroke:0;}
+
+/* ----- FOOTER HOME ----- */
+.footer-home{background:var(--dark);color:var(--cream);
+display:grid;grid-template-columns:1fr 1fr 1fr;
+gap:0;padding:4rem 3.5rem 3rem;}
+.fh-brand{font-family:'Playfair Display',serif;font-style:italic;
+font-size:1.8rem;color:var(--cream);margin-bottom:.5rem;}
+.fh-year{font-family:'Unbounded',sans-serif;font-size:.6rem;
+letter-spacing:.2em;color:rgba(245,237,224,.25);}
+.fh-col-title{font-family:'Unbounded',sans-serif;font-size:.55rem;
+font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+color:var(--orange);margin-bottom:1.5rem;}
+.fh-links{display:flex;flex-direction:column;gap:.8rem;}
+.fh-links a{font-family:'DM Sans',sans-serif;font-size:.88rem;
+color:rgba(245,237,224,.5);text-decoration:none;cursor:none;transition:color .25s;}
+.fh-links a:hover{color:var(--orange);}
+.fh-copy{grid-column:1/-1;border-top:1px solid rgba(245,237,224,.08);
+margin-top:3rem;padding-top:1.5rem;
+font-family:'Unbounded',sans-serif;font-size:.52rem;
+color:rgba(245,237,224,.18);letter-spacing:.1em;}
+
+/* ============================================================
+   ██  PROJECT PAGES
+============================================================ */
+.proj-page{background:var(--cream);}
+
+/* hero proj */
+.pp-hero{min-height:55vh;display:flex;flex-direction:column;
+justify-content:flex-end;padding:9rem 3.5rem 4rem;position:relative;overflow:hidden;}
+.pp-hero-num{font-family:'Playfair Display',serif;font-style:italic;
+font-size:clamp(8rem,22vw,20rem);font-weight:900;color:transparent;
+-webkit-text-stroke:1px rgba(18,9,0,.07);
+position:absolute;right:-2rem;bottom:-2rem;line-height:1;pointer-events:none;}
+.pp-tag{font-family:'Unbounded',sans-serif;font-size:.58rem;font-weight:400;
+letter-spacing:.2em;text-transform:uppercase;padding:.3rem .8rem;
+border:1.5px solid;display:inline-block;margin-bottom:1.2rem;}
+.pp-title{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;
+font-size:clamp(3rem,7vw,7rem);line-height:.9;letter-spacing:-.03em;margin-bottom:.6rem;}
+.pp-sub{font-family:'DM Sans',sans-serif;font-size:.95rem;font-style:italic;opacity:.45;}
+
+/* divider */
+.pp-divider{height:3px;background:linear-gradient(to right,var(--c-accent),transparent);}
+
+/* body */
+.pp-body{max-width:1200px;margin:0 auto;padding:5rem 3.5rem;
+display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.pp-col-desc p{font-size:.93rem;line-height:1.9;color:rgba(18,9,0,.58);margin-bottom:1rem;}
+.pp-col-desc p.lead{font-family:'Playfair Display',serif;font-size:1.15rem;font-style:italic;color:rgba(18,9,0,.85);}
+.tools-lbl{font-family:'Unbounded',sans-serif;font-size:.55rem;font-weight:400;
+letter-spacing:.2em;text-transform:uppercase;opacity:.4;margin:.top 1.8rem;margin-top:1.8rem;margin-bottom:.6rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;}
+.chip{font-family:'Unbounded',sans-serif;font-size:.52rem;font-weight:400;
+letter-spacing:.08em;text-transform:uppercase;padding:.28rem .65rem;
+border:1.5px solid;opacity:.65;}
+.result-box{padding:1.4rem;border:1.5px solid;margin-top:1.5rem;}
+.result-lbl{font-family:'Unbounded',sans-serif;font-size:.52rem;font-weight:700;
+letter-spacing:.2em;text-transform:uppercase;margin-bottom:.6rem;}
+.result-txt{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;line-height:1.6;}
+.pp-cta{display:inline-flex;align-items:center;gap:.7rem;
+border:1.5px solid;padding:.8rem 1.4rem;font-family:'Unbounded',sans-serif;
+font-size:.58rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;
+text-decoration:none;cursor:none;transition:all .28s;margin-top:1.4rem;}
+
+/* visuals col */
+.pp-col-vis{display:flex;flex-direction:column;gap:1rem;}
+.pp-vis{overflow:hidden;position:relative;}
+.pp-vis img{width:100%;display:block;transition:transform .6s ease;}
+.pp-vis:hover img{transform:scale(1.04);}
+.pp-vis-cap{font-family:'Unbounded',sans-serif;font-size:.5rem;font-weight:400;
+letter-spacing:.14em;text-transform:uppercase;opacity:.3;margin-top:.4rem;padding-left:.2rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.span2{grid-column:span 2;}
+
+/* quote */
+.big-quote{max-width:1200px;margin:0 auto;padding:0 3.5rem 5rem;
+font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.5rem);
+font-style:italic;line-height:1.45;border-left:4px solid var(--c-accent);padding-left:2rem;}
+
+/* palette visuelle */
+.color-row{display:flex;gap:.8rem;align-items:center;margin:1.2rem 0;}
+.color-swatch{width:32px;height:32px;border-radius:50%;}
+
+/* ----- PROJECT-SPECIFIC COLOR VARS ----- */
+/* Palette */
+.pp-palette{--c-bg:#0d1f0d;--c-text:#f5ede0;--c-accent:#c9a84c;--c-muted:rgba(245,237,224,.55);}
+.pp-palette .pp-hero{background:var(--c-bg);color:var(--c-text);}
+.pp-palette .pp-tag{color:var(--c-accent);border-color:rgba(201,168,76,.35);}
+.pp-palette .pp-title{color:var(--c-accent);}
+.pp-palette .pp-divider{background:linear-gradient(to right,var(--c-accent),transparent);height:3px;}
+.pp-palette .pp-body{background:var(--c-bg);color:var(--c-text);}
+.pp-palette .pp-col-desc p{color:var(--c-muted);}
+.pp-palette .pp-col-desc p.lead{color:rgba(245,237,224,.88);}
+.pp-palette .chip{border-color:rgba(201,168,76,.3);color:rgba(245,237,224,.6);}
+.pp-palette .result-box{border-color:rgba(201,168,76,.2);background:rgba(201,168,76,.05);}
+.pp-palette .result-lbl{color:var(--c-accent);}
+.pp-palette .result-txt{color:rgba(245,237,224,.72);}
+.pp-palette .pp-cta{border-color:rgba(201,168,76,.4);color:var(--c-accent);}
+.pp-palette .pp-cta:hover{background:var(--c-accent);color:var(--c-bg);}
+.pp-palette .big-quote{color:rgba(245,237,224,.75);}
+.pp-palette .pp-col-vis{background:var(--c-bg);}
+.pp-palette .tools-lbl{color:rgba(245,237,224,.4);}
+
+/* Elyon */
+.pp-elyon{--c-bg:#f0ead8;--c-text:#1a0f00;--c-accent:#1a3a6b;--c-gold:#b8960c;}
+.pp-elyon .pp-hero{background:var(--c-bg);}
+.pp-elyon .pp-tag{color:var(--c-accent);border-color:rgba(26,58,107,.25);}
+.pp-elyon .pp-title{color:var(--c-accent);}
+.pp-elyon .pp-divider{background:linear-gradient(to right,var(--c-gold),transparent);height:3px;}
+.pp-elyon .chip{border-color:rgba(26,58,107,.22);color:rgba(26,15,0,.5);}
+.pp-elyon .result-box{border-color:rgba(26,58,107,.15);background:rgba(26,58,107,.04);}
+.pp-elyon .result-lbl{color:var(--c-gold);}
+.pp-elyon .result-txt{color:rgba(26,15,0,.65);}
+.pp-elyon .pp-cta{border-color:rgba(26,58,107,.3);color:var(--c-accent);}
+.pp-elyon .pp-cta:hover{background:var(--c-accent);color:var(--c-bg);}
+
+/* Decathlon */
+.pp-deca{--c-bg:#001a4d;--c-text:#f5ede0;--c-accent:#4a9fff;}
+.pp-deca .pp-hero{background:var(--c-bg);color:var(--c-text);}
+.pp-deca .pp-tag{color:#fff;background:#0055a4;border-color:transparent;}
+.pp-deca .pp-title{color:#fff;font-family:'Unbounded',sans-serif;font-weight:900;font-style:normal;letter-spacing:-.02em;}
+.pp-deca .pp-divider{background:linear-gradient(to right,#0055a4,transparent);height:3px;}
+.pp-deca .pp-body{background:var(--c-bg);color:var(--c-text);}
+.pp-deca .pp-col-desc p{color:rgba(255,255,255,.55);}
+.pp-deca .pp-col-desc p.lead{color:rgba(255,255,255,.88);}
+.pp-deca .chip{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.5);}
+.pp-deca .result-box{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.04);}
+.pp-deca .result-lbl{color:rgba(255,255,255,.4);}
+.pp-deca .result-txt{color:rgba(255,255,255,.68);}
+.pp-deca .pp-cta{border-color:rgba(255,255,255,.25);color:#fff;}
+.pp-deca .pp-cta:hover{background:#0055a4;border-color:#0055a4;}
+.pp-deca .pp-vis-cap{color:rgba(255,255,255,.25);}
+.pp-deca .tools-lbl{color:rgba(255,255,255,.35);}
+.pp-deca .big-quote{color:rgba(255,255,255,.6);}
+
+/* Ethik */
+.pp-ethik{--c-bg:#f5ede0;--c-text:#1a0f00;--c-accent:#4a0c0c;}
+.pp-ethik .pp-hero{background:var(--c-bg);}
+.pp-ethik .pp-tag{color:var(--c-accent);border-color:rgba(74,12,12,.25);}
+.pp-ethik .pp-title{color:var(--c-accent);font-style:italic;}
+.pp-ethik .pp-divider{background:linear-gradient(to right,var(--c-accent),transparent);height:3px;}
+.pp-ethik .chip{border-color:rgba(74,12,12,.2);color:rgba(26,15,0,.5);}
+.pp-ethik .result-box{border-color:rgba(74,12,12,.15);background:rgba(74,12,12,.03);}
+.pp-ethik .result-lbl{color:var(--c-accent);}
+.pp-ethik .result-txt{color:rgba(26,15,0,.62);}
+.pp-ethik .pp-cta{border-color:rgba(74,12,12,.3);color:var(--c-accent);}
+.pp-ethik .pp-cta:hover{background:var(--c-accent);color:var(--c-bg);}
+.ethik-blockquote{border-left:4px solid #4a0c0c;padding-left:1.5rem;
+font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;
+color:#4a0c0c;line-height:1.55;margin:2rem 0;}
+
+/* Distrib */
+.pp-distrib{--c-bg:#0a0a0a;--c-text:#f5ede0;--c-accent:#e8530a;}
+.pp-distrib .pp-hero{background:var(--c-bg);color:var(--c-text);}
+.pp-distrib .pp-tag{color:#fff;background:rgba(255,255,255,.08);border-color:transparent;}
+.pp-distrib .pp-title{color:#fff;font-family:'Unbounded',sans-serif;font-weight:900;font-style:normal;font-size:clamp(2.5rem,6vw,5.5rem);letter-spacing:-.02em;line-height:.9;}
+.pp-distrib .pp-divider{background:linear-gradient(to right,var(--c-accent),transparent);height:3px;}
+.pp-distrib .pp-body{background:var(--c-bg);color:var(--c-text);}
+.pp-distrib .pp-col-desc p{color:rgba(255,255,255,.5);}
+.pp-distrib .pp-col-desc p.lead{color:rgba(255,255,255,.85);}
+.pp-distrib .chip{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.45);}
+.pp-distrib .result-box{border-color:rgba(232,83,10,.25);background:rgba(232,83,10,.06);}
+.pp-distrib .result-lbl{color:var(--c-accent);}
+.pp-distrib .result-txt{color:rgba(255,255,255,.65);}
+.pp-distrib .pp-cta{border-color:rgba(232,83,10,.35);color:var(--c-accent);}
+.pp-distrib .pp-cta:hover{background:var(--c-accent);color:#0a0a0a;}
+.pp-distrib .pp-vis-cap{color:rgba(255,255,255,.22);}
+.pp-distrib .tools-lbl{color:rgba(255,255,255,.3);}
+
+/* ============================================================
+   OTHER PAGES (about, skills, contact)
+============================================================ */
+.std-page{padding:9rem 3.5rem 6rem;max-width:1200px;margin:0 auto;}
+.std-title{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;
+font-size:clamp(3.5rem,8vw,7rem);line-height:.9;letter-spacing:-.04em;margin-bottom:4rem;}
+.std-title em{color:var(--orange);}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-bottom:5rem;}
+.ab-img-wrap{overflow:hidden;position:relative;}
+.ab-img-wrap img{width:100%;display:block;}
+.ab-img-label{position:absolute;bottom:0;left:0;
+background:var(--orange);color:var(--cream);
+font-family:'Unbounded',sans-serif;font-size:.55rem;
+letter-spacing:.18em;text-transform:uppercase;padding:.45rem 1rem;}
+.ab-intro{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2vw,1.85rem);
+font-style:italic;line-height:1.45;margin-bottom:1.8rem;}
+.ab-intro em{color:var(--orange);}
+.ab-body p{font-size:.9rem;line-height:1.88;color:rgba(18,9,0,.6);margin-bottom:.9rem;}
+.ab-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.8rem 0;}
+.atag{font-family:'Unbounded',sans-serif;font-size:.55rem;letter-spacing:.1em;
+text-transform:uppercase;padding:.38rem .9rem;
+border:1.5px solid var(--dark);color:var(--dark);transition:all .25s;cursor:none;}
+.atag:hover{background:var(--orange);border-color:var(--orange);color:var(--cream);}
+.ab-langs{margin-top:1rem;display:flex;gap:2rem;}
+.lang-name{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--orange);}
+.lang-level{font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(18,9,0,.38);}
+
+/* stats */
+.ab-stats{display:grid;grid-template-columns:repeat(3,1fr);
+border-top:1.5px solid var(--dark);margin-top:2rem;}
+.ab-stat{padding:1.4rem 0;}
+.ab-stat+.ab-stat{border-left:1.5px solid var(--dark);padding-left:1.4rem;}
+.ab-stat-n{font-family:'Playfair Display',serif;font-size:2.4rem;font-style:italic;
+font-weight:700;color:var(--orange);line-height:1;}
+.ab-stat-l{font-family:'Unbounded',sans-serif;font-size:.5rem;
+letter-spacing:.15em;text-transform:uppercase;color:rgba(18,9,0,.38);}
+
+/* timeline */
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:5rem;}
+.tl-col-h{font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:700;
+letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:1.8rem;
+display:flex;align-items:center;gap:1rem;}
+.tl-col-h::after{content:'';flex:1;height:1px;background:rgba(18,9,0,.12);}
+.tl-row{display:grid;grid-template-columns:10px 1fr;gap:1.2rem;padding-bottom:2rem;}
+.tl-row:last-child{padding-bottom:0;}
+.tl-dots{display:flex;flex-direction:column;align-items:center;padding-top:.35rem;}
+.tl-dc{width:10px;height:10px;border-radius:50%;background:var(--orange);flex-shrink:0;}
+.tl-dl{width:1px;flex:1;background:rgba(18,9,0,.1);margin-top:4px;min-height:28px;}
+.tl-row:last-child .tl-dl{display:none;}
+.tl-yr{font-family:'Unbounded',sans-serif;font-size:.55rem;letter-spacing:.1em;
+color:var(--amber);margin-bottom:.25rem;}
+.tl-name{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;margin-bottom:.15rem;}
+.tl-place{font-size:.78rem;color:rgba(18,9,0,.42);margin-bottom:.3rem;}
+.tl-desc{font-size:.78rem;line-height:1.7;color:rgba(18,9,0,.48);}
+
+/* skills */
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);
+border:1.5px solid rgba(18,9,0,.12);margin-top:4rem;}
+.sk-card{padding:2.2rem 1.8rem;border-right:1.5px solid rgba(18,9,0,.1);
+border-bottom:1.5px solid rgba(18,9,0,.1);transition:background .28s;position:relative;overflow:hidden;}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.sk-card:hover{background:rgba(232,83,10,.04);}
+.sk-card:hover::before{transform:scaleX(1);}
+.sk-card:nth-child(3n){border-right:none;}
+.sk-n{font-family:'Playfair Display',serif;font-style:italic;font-size:2.8rem;
+color:rgba(232,83,10,.13);line-height:1;margin-bottom:.7rem;}
+.sk-cat{font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.2em;
+text-transform:uppercase;color:var(--orange);margin-bottom:.4rem;}
+.sk-t{font-family:'Playfair Display',serif;font-style:italic;
+font-size:1.25rem;margin-bottom:1rem;}
+.sk-list{list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+.sk-list li{font-size:.8rem;color:rgba(18,9,0,.5);padding-left:.9rem;position:relative;}
+.sk-list li::before{content:'—';position:absolute;left:0;color:var(--orange);opacity:.5;font-size:.7rem;}
+
+/* contact */
+.ct-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;margin-top:5rem;}
+.ct-big{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;
+font-size:clamp(3rem,5.5vw,5rem);line-height:.95;margin-bottom:2rem;}
+.ct-big em{color:var(--orange);}
+.ct-sub{font-size:.88rem;line-height:1.8;color:rgba(18,9,0,.5);max-width:350px;margin-bottom:2.5rem;}
+.ct-items{display:flex;flex-direction:column;gap:0;}
+.ct-row{display:flex;align-items:center;gap:1.4rem;
+padding:1.3rem 0;border-bottom:1px solid rgba(18,9,0,.1);
+text-decoration:none;color:inherit;cursor:none;transition:color .25s;position:relative;}
+.ct-row::after{content:'↗';position:absolute;right:0;font-size:1rem;
+color:rgba(18,9,0,.2);transition:all .25s;}
+.ct-row:hover{color:var(--orange);}
+.ct-row:hover::after{color:var(--orange);transform:translate(3px,-3px);}
+.ct-icon{width:38px;height:38px;border:1.5px solid rgba(18,9,0,.15);
+display:flex;align-items:center;justify-content:center;
+font-size:.9rem;flex-shrink:0;transition:border-color .25s;}
+.ct-row:hover .ct-icon{border-color:var(--orange);}
+.ct-lbl{font-family:'Unbounded',sans-serif;font-size:.52rem;letter-spacing:.15em;
+text-transform:uppercase;color:rgba(18,9,0,.3);margin-bottom:.15rem;}
+.ct-val{font-size:.88rem;color:rgba(18,9,0,.72);}
+.ct-form-title{font-family:'Playfair Display',serif;font-style:italic;
+font-size:1.5rem;margin-bottom:1.8rem;}
+.f-row{margin-bottom:1.3rem;}
+.f-lbl{font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+text-transform:uppercase;color:rgba(18,9,0,.35);display:block;margin-bottom:.45rem;}
+.f-inp,.f-ta{width:100%;background:rgba(18,9,0,.03);
+border:1.5px solid rgba(18,9,0,.12);color:var(--dark);
+font-family:'DM Sans',sans-serif;font-size:.88rem;
+padding:.82rem 1rem;outline:none;transition:border-color .28s;cursor:none;}
+.f-inp:focus,.f-ta:focus{border-color:var(--orange);}
+.f-ta{height:110px;resize:none;}
+.f-btn{width:100%;background:var(--orange);color:var(--cream);
+font-family:'Unbounded',sans-serif;font-size:.62rem;font-weight:700;
+letter-spacing:.15em;text-transform:uppercase;padding:1.05rem;
+border:none;cursor:none;transition:background .28s;}
+.f-btn:hover{background:var(--burnt);}
+
+/* ============================================================
+   SHARED ANIMATIONS
+============================================================ */
+.reveal{opacity:0;transform:translateY(36px);
+transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
+.reveal.on{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.22s;}.d3{transition-delay:.36s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.15);}}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.6rem;}
+  .nav-links{display:none;}
+  #hero,.about-strip,.projects-section,.footer-home{padding-left:1.6rem;padding-right:1.6rem;}
+  .hero-name{font-size:clamp(4rem,18vw,8rem);}
+  .about-grid,.tl-grid,.ct-layout,.sk-grid{grid-template-columns:1fr;}
+  .sk-grid{border:none;}
+  .sk-card{border:1.5px solid rgba(18,9,0,.1) !important;margin-bottom:-1.5px;}
+  .proj-item{grid-template-columns:45px 1fr auto;}
+  .pi-tags{display:none;}
+  .pp-body{grid-template-columns:1fr;padding:3rem 1.6rem;}
+  .pp-hero{padding:8rem 1.6rem 3rem;}
+  .std-page{padding:8rem 1.6rem 4rem;}
+  .footer-home{grid-template-columns:1fr;gap:2rem;}
+  .fh-copy{margin-top:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" onclick="goPage('home')" href="#">Gabriel Gaignet</a>
+  <ul class="nav-links">
+    <li><a onclick="goPage('home')" href="#">Accueil</a></li>
+    <li><a onclick="goPage('about')" href="#">À propos</a></li>
+    <li><a onclick="goPage('home','projects')" href="#">Projets</a></li>
+    <li><a onclick="goPage('contact')" href="#">Contacter</a></li>
+  </ul>
+  <button class="nav-back" id="nav-back" style="display:none" onclick="goPage('home','projects')">← Retour</button>
+</nav>
+
+<!-- ================================================================
+     PAGE : HOME
+================================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div id="gg-logo">GG</div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <p class="hero-meta-item">(01) <span>Design Graphique</span></p>
+        <p class="hero-meta-item">(02) <span>Identité Visuelle</span></p>
+        <p class="hero-meta-item">(03) <span>UX &amp; UI</span></p>
+        <p class="hero-meta-item">(04) <span>Design 3D</span></p>
+      </div>
+      <div class="hero-meta-right">
+        <p style="opacity:.35;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;">2025</p>
+      </div>
+    </div>
+
+    <div class="hero-name-block">
+      <h1 class="hero-name">
+        <span class="line1">Gabriel</span><br>
+        <span class="line2">Gaignet</span>
+      </h1>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="hero-desc">Étudiant en Design &amp; Création Digital — Ynov Rennes. Créatif, dynamique, passionné par les expériences visuelles mémorables.</p>
+      <div class="hero-cta">
+        <div class="hero-cta-line"></div>
+        <span class="hero-cta-txt">Scroll pour explorer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span class="m-item">Design Graphique</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Identité Visuelle</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">UX / UI</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Branding</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">SolidWorks</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Figma</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Campagnes Pub</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Design Graphique</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Identité Visuelle</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">UX / UI</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Branding</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">SolidWorks</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Figma</span><span class="m-dot"> ✦ </span>
+      <span class="m-item">Campagnes Pub</span><span class="m-dot"> ✦ </span>
+    </div>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip reveal">
+    <div class="as-label"></div>
+    <p class="as-text">Designer en formation, animé par la curiosité et la <em>force du storytelling visuel</em> — du branding à l'interface, chaque projet raconte une histoire.</p>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="projects-section" id="projects">
+    <div class="ps-header"><span class="ps-header-label"></span><div class="ps-header-line"></div></div>
+    <div class="proj-list reveal">
+
+      <a class="proj-item" onclick="goPage('proj-palette')" href="#">
+        <span class="pi-num">01</span>
+        <span class="pi-name">La Palette Gourmande</span>
+        <div class="pi-tags">
+          <span class="pi-tag">Identité visuelle</span>
+          <span class="pi-tag">Figma</span>
+          <span class="pi-tag">UX / UI</span>
+        </div>
+        <span class="pi-arrow">↗</span>
+      </a>
+
+      <a class="proj-item" onclick="goPage('proj-elyon')" href="#">
+        <span class="pi-num">02</span>
+        <span class="pi-name">Elyon</span>
+        <div class="pi-tags">
+          <span class="pi-tag">Charte graphique</span>
+          <span class="pi-tag">App mobile</span>
+          <span class="pi-tag">IA</span>
+        </div>
+        <span class="pi-arrow">↗</span>
+      </a>
+
+      <a class="proj-item" onclick="goPage('proj-deca')" href="#">
+        <span class="pi-num">03</span>
+        <span class="pi-name">Decathlon RE:MOVE</span>
+        <div class="pi-tags">
+          <span class="pi-tag">Campagne 48H</span>
+          <span class="pi-tag">Affiche</span>
+          <span class="pi-tag">Presse</span>
+        </div>
+        <span class="pi-arrow">↗</span>
+      </a>
+
+      <a class="proj-item" onclick="goPage('proj-ethik')" href="#">
+        <span class="pi-num">04</span>
+        <span class="pi-name">Ethik Wear</span>
+        <div class="pi-tags">
+          <span class="pi-tag">Branding mode</span>
+          <span class="pi-tag">Affiche pub</span>
+        </div>
+        <span class="pi-arrow">↗</span>
+      </a>
+
+      <a class="proj-item" onclick="goPage('proj-kushima')" href="#">
+        <span class="pi-num">05</span>
+        <span class="pi-name">Kushima Tea</span>
+        <div class="pi-tags">
+          <span class="pi-tag">Analyse de marque</span>
+          <span class="pi-tag">Photographie</span>
+          <span class="pi-tag">Direction artistique</span>
+        </div>
+        <span class="pi-arrow">↗</span>
+      </a>
+
+      <a class="proj-item" onclick="goPage('proj-horschamp')" href="#">
+        <span class="pi-num">06</span>
+        <span class="pi-name">Hors Champ</span>
+        <div class="pi-tags">
+          <span class="pi-tag">Média pop culture</span>
+          <span class="pi-tag">Logo & Charte</span>
+          <span class="pi-tag">Identité visuelle</span>
+        </div>
+        <span class="pi-arrow">↗</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- MARQUEE BIG -->
+  <div class="marquee-big">
+    <div class="marquee-big-track">
+      <span class="mb-item">Let's create</span><span class="mb-item solid"> ✦ </span>
+      <span class="mb-item">Let's create</span><span class="mb-item solid"> ✦ </span>
+      <span class="mb-item">Let's create</span><span class="mb-item solid"> ✦ </span>
+      <span class="mb-item">Let's create</span><span class="mb-item solid"> ✦ </span>
+      <span class="mb-item">Let's create</span><span class="mb-item solid"> ✦ </span>
+      <span class="mb-item">Let's create</span><span class="mb-item solid"> ✦ </span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-home">
+    <div>
+      <div class="fh-brand">Gabriel Gaignet</div>
+      <div class="fh-year">PORTFOLIO · 2025</div>
+    </div>
+    <div>
+      <div class="fh-col-title">Navigation</div>
+      <div class="fh-links">
+        <a onclick="goPage('home')" href="#">Accueil</a>
+        <a onclick="goPage('about')" href="#">À propos</a>
+        <a onclick="goPage('home','projects')" href="#">Projets</a>
+        <a onclick="goPage('contact')" href="#">Contacter</a>
+      </div>
+    </div>
+    <div>
+      <div class="fh-col-title">Contact</div>
+      <div class="fh-links">
+        <a href="mailto:gaignetgabriel@gmail.com">gaignetgabriel@gmail.com</a>
+        <a href="tel:0760095693">07 60 09 56 93</a>
+        <a href="https://www.linkedin.com/in/gabriel-gaignet-bb92803a3/" target="_blank">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="fh-copy">© 2025 — Gabriel Gaignet · Design & Création Digital · Ynov Rennes</div>
+  </footer>
+</div>
+
+<!-- ================================================================
+     PAGE : ABOUT
+================================================================ -->
+<div id="page-about" class="page">
+
+
+  <!-- CONTENU -->
+  <div style="max-width:1100px;margin:0 auto;padding:5rem 3.5rem 7rem;">
+
+    <!-- Titre -->
+    <h1 class="std-title" style="margin-bottom:3rem;">À propos<br><em>de moi</em></h1>
+
+    <!-- Grille : photo + bio -->
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start;margin-bottom:5rem;">
+
+      <!-- Photo portrait -->
+      <div>
+        <!-- 📸 Remplace le src par ta photo : src="ta-photo.jpg" -->
+        <img id="about-portrait"
+             src="moodboard gabriel.png"
+             alt="Gabriel Gaignet"
+             style="width:100%;display:block;object-fit:cover;aspect-ratio:4/3;">
+        <!-- CV téléchargeable -->
+        <a href="CV_gabriel_alternance.pdf" download="CV_Gabriel_Gaignet.pdf"
+           style="display:flex;align-items:center;justify-content:center;gap:.7rem;
+           margin-top:1rem;padding:.9rem 1.2rem;
+           border:1.5px solid rgba(18,9,0,.18);
+           font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:700;
+           letter-spacing:.15em;text-transform:uppercase;
+           color:var(--dark);text-decoration:none;
+           transition:all .25s;background:transparent;"
+           onmouseover="this.style.background='var(--orange)';this.style.color='var(--cream)';this.style.borderColor='var(--orange)'"
+           onmouseout="this.style.background='transparent';this.style.color='var(--dark)';this.style.borderColor='rgba(18,9,0,.18)'">
+          ↓ Télécharger mon CV
+        </a>
+      </div>
+
+      <!-- Bio -->
+      <div>
+        <p style="font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2vw,1.7rem);
+             font-style:italic;line-height:1.45;margin-bottom:1.8rem;color:var(--dark);">
+          Étudiant passionné par le design <em style="color:var(--orange);">qui a du sens</em> et l'impact visuel.
+        </p>
+        <p style="font-size:.92rem;line-height:1.9;color:rgba(18,9,0,.58);margin-bottom:1rem;">
+          En 1ère année de Bachelor Design & Création Digital à Ynov Rennes, je suis dynamique et créatif. Passionné par les nouvelles technologies et le sport, j'explore tous les terrains du design — du branding à l'affiche publicitaire, de la conception 3D aux interfaces digitales.
+        </p>
+
+        <!-- Infos clés -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;
+             border-top:1.5px solid rgba(18,9,0,.1);padding-top:2rem;">
+          <div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                 text-transform:uppercase;color:var(--orange);margin-bottom:.3rem;">Formation</div>
+            <div style="font-size:.85rem;color:rgba(18,9,0,.7);">Bachelor Design & Création Digital<br>Ynov Rennes · 2025–2026</div>
+          </div>
+          <div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                 text-transform:uppercase;color:var(--orange);margin-bottom:.3rem;">Localisation</div>
+            <div style="font-size:.85rem;color:rgba(18,9,0,.7);">Cesson-Sévigné, Bretagne</div>
+          </div>
+          <div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                 text-transform:uppercase;color:var(--orange);margin-bottom:.3rem;">Langues</div>
+            <div style="font-size:.85rem;color:rgba(18,9,0,.7);">Français · Anglais courant · Espagnol basique</div>
+          </div>
+          <div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                 text-transform:uppercase;color:var(--orange);margin-bottom:.3rem;">Passions</div>
+            <div style="font-size:.85rem;color:rgba(18,9,0,.7);">Boxe Thaï · Cinéma · Cuisine · Course</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compétences — version épurée -->
+    <div style="border-top:1.5px solid rgba(18,9,0,.1);padding-top:4rem;">
+      <p style="font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:700;
+           letter-spacing:.2em;text-transform:uppercase;color:var(--orange);
+           margin-bottom:2.5rem;">Compétences & outils</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+        <div style="padding:1.5rem;border:1.5px solid rgba(18,9,0,.1);transition:border-color .25s;"
+             onmouseover="this.style.borderColor='var(--orange)'"
+             onmouseout="this.style.borderColor='rgba(18,9,0,.1)'">
+          <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;
+               margin-bottom:.8rem;color:var(--dark);">Design graphique</div>
+          <div style="font-size:.8rem;line-height:1.8;color:rgba(18,9,0,.5);">
+            Photoshop · Illustrator<br>InDesign · Typographie<br>Identité visuelle
+          </div>
+        </div>
+        <div style="padding:1.5rem;border:1.5px solid rgba(18,9,0,.1);transition:border-color .25s;"
+             onmouseover="this.style.borderColor='var(--orange)'"
+             onmouseout="this.style.borderColor='rgba(18,9,0,.1)'">
+          <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;
+               margin-bottom:.8rem;color:var(--dark);">UX / UI & Digital</div>
+          <div style="font-size:.8rem;line-height:1.8;color:rgba(18,9,0,.5);">
+            Figma · Figma Make<br>Wireframing · Prototypage<br>IA générative
+          </div>
+        </div>
+        <div style="padding:1.5rem;border:1.5px solid rgba(18,9,0,.1);transition:border-color .25s;"
+             onmouseover="this.style.borderColor='var(--orange)'"
+             onmouseout="this.style.borderColor='rgba(18,9,0,.1)'">
+          <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;
+               margin-bottom:.8rem;color:var(--dark);">3D & Communication</div>
+          <div style="font-size:.8rem;line-height:1.8;color:rgba(18,9,0,.5);">
+            SolidWorks · CAO<br>Campagnes · Branding<br>Storytelling visuel
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- Skills page supprimée — intégrée dans À propos -->
+
+<!-- ================================================================
+     PROJECT PAGE : HORS CHAMP
+================================================================ -->
+<div id="page-proj-horschamp" class="page proj-page">
+
+  <!-- HERO — fond crème, diagonales colorées, rouge bold -->
+  <div style="background:#f5f2dc;position:relative;overflow:hidden;min-height:55vh;
+       display:flex;flex-direction:column;justify-content:flex-end;padding:9rem 3.5rem 4rem;">
+
+    <!-- DIAGONALES colorées en fond -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"
+         preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- coin haut gauche -->
+      <line x1="-5" y1="60"  x2="60"  y2="-5"  stroke="#9b59b6" stroke-width="18" opacity=".9"/>
+      <line x1="-5" y1="95"  x2="95"  y2="-5"  stroke="#e74c3c" stroke-width="18" opacity=".9"/>
+      <line x1="-5" y1="130" x2="130" y2="-5"  stroke="#f39c12" stroke-width="18" opacity=".9"/>
+      <line x1="-5" y1="165" x2="165" y2="-5"  stroke="#f1c40f" stroke-width="18" opacity=".9"/>
+      <line x1="-5" y1="200" x2="200" y2="-5"  stroke="#1abc9c" stroke-width="18" opacity=".9"/>
+      <line x1="-5" y1="235" x2="235" y2="-5"  stroke="#8e44ad" stroke-width="18" opacity=".9"/>
+      <!-- coin bas droit -->
+      <line x1="105%" y1="40%"  x2="60%"  y2="105%" stroke="#9b59b6" stroke-width="18" opacity=".9"/>
+      <line x1="105%" y1="55%"  x2="75%"  y2="105%" stroke="#e74c3c" stroke-width="18" opacity=".9"/>
+      <line x1="105%" y1="70%"  x2="90%"  y2="105%" stroke="#f39c12" stroke-width="18" opacity=".9"/>
+      <line x1="105%" y1="85%"  x2="105%" y2="85%"  stroke="#f1c40f" stroke-width="18" opacity=".9"/>
+      <line x1="80%"  y1="105%" x2="105%" y2="55%"  stroke="#1abc9c" stroke-width="18" opacity=".9"/>
+      <line x1="65%"  y1="105%" x2="105%" y2="40%"  stroke="#8e44ad" stroke-width="18" opacity=".9"/>
+    </svg>
+
+    <!-- contenu hero -->
+    <div style="position:relative;z-index:2;">
+      <!-- Tag -->
+      <span style="font-family:'Unbounded',sans-serif;font-size:.58rem;font-weight:400;
+            letter-spacing:.2em;text-transform:uppercase;padding:.3rem .8rem;
+            border:1.5px solid rgba(26,15,0,.3);color:rgba(26,15,0,.7);
+            display:inline-block;margin-bottom:1.2rem;">
+        06 — Projet scolaire · Média pop culture · Logo & Motion Design
+      </span>
+      <!-- Titre -->
+      <h2 style="font-family:'Unbounded',sans-serif;font-weight:900;font-style:normal;
+           font-size:clamp(3.5rem,8vw,7rem);line-height:.88;letter-spacing:-.03em;
+           color:#1a0a00;text-transform:uppercase;margin-bottom:.6rem;">HORS<br>CHAMP</h2>
+      <p style="font-family:'DM Sans',sans-serif;font-size:.95rem;font-style:italic;
+           color:rgba(26,10,0,.5);margin-top:.6rem;">Démystifier l'histoire par la pop culture · www.hors-champ.media</p>
+    </div>
+  </div>
+
+  <!-- Barre rouge accent -->
+  <div style="height:5px;background:#8b1a1a;"></div>
+
+  <!-- BODY -->
+  <div style="background:#f5f2dc;max-width:1200px;margin:0 auto;
+       padding:4rem 3.5rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+
+    <!-- Colonne description -->
+    <div>
+      <p style="font-family:'Playfair Display',serif;font-size:1.15rem;font-style:italic;
+           line-height:1.7;color:rgba(26,10,0,.85);margin-bottom:1rem;">
+        Un média pop culture qui démystifie les faits historiques et décrypte les films avec rigueur et accessibilité.
+      </p>
+      <p style="font-size:.92rem;line-height:1.9;color:rgba(26,10,0,.6);margin-bottom:.9rem;">
+        Hors Champ est un projet de média engagé qui rend l'histoire accessible à tous en s'appuyant sur la pop culture — films, séries, jeux vidéo — comme points d'entrée vers une analyse historique rigoureuse.
+      </p>
+      <p style="font-size:.92rem;line-height:1.9;color:rgba(26,10,0,.6);margin-bottom:.9rem;">
+        Ma réalisation est l'identité visuelle complète : logo et motion design. Deux variantes du logo ont été créées — une version texte et une version monogramme HC — intégrées dans un univers graphique dynamique avec des diagonales colorées caractéristiques du média.
+      </p>
+
+      <!-- Palette couleurs -->
+      <div style="margin-top:1.8rem;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:.52rem;font-weight:400;
+             letter-spacing:.2em;text-transform:uppercase;color:rgba(26,10,0,.4);margin-bottom:.8rem;">
+          Palette chromatique
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#9b59b6;"></div>
+          <div style="width:28px;height:28px;border-radius:50%;background:#e74c3c;"></div>
+          <div style="width:28px;height:28px;border-radius:50%;background:#f39c12;"></div>
+          <div style="width:28px;height:28px;border-radius:50%;background:#f1c40f;"></div>
+          <div style="width:28px;height:28px;border-radius:50%;background:#1abc9c;"></div>
+          <div style="width:28px;height:28px;border-radius:50%;background:#8b1a1a;"></div>
+          <div style="width:28px;height:28px;border-radius:50%;background:#1a0a00;border:1.5px solid rgba(26,10,0,.2)"></div>
+          <div style="width:28px;height:28px;border-radius:50%;background:#f5f2dc;border:1.5px solid rgba(26,10,0,.2)"></div>
+        </div>
+      </div>
+
+      <!-- Outils -->
+      <div style="margin-top:1.8rem;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:.52rem;font-weight:400;
+             letter-spacing:.2em;text-transform:uppercase;color:rgba(26,10,0,.4);margin-bottom:.7rem;">
+          Outils utilisés
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+          <span style="font-family:'Unbounded',sans-serif;font-size:.52rem;padding:.28rem .65rem;
+                border:1.5px solid rgba(26,10,0,.2);color:rgba(26,10,0,.5);">Adobe Illustrator</span>
+          <span style="font-family:'Unbounded',sans-serif;font-size:.52rem;padding:.28rem .65rem;
+                border:1.5px solid rgba(26,10,0,.2);color:rgba(26,10,0,.5);">After Effects</span>
+          <span style="font-family:'Unbounded',sans-serif;font-size:.52rem;padding:.28rem .65rem;
+                border:1.5px solid rgba(26,10,0,.2);color:rgba(26,10,0,.5);">Logo design</span>
+          <span style="font-family:'Unbounded',sans-serif;font-size:.52rem;padding:.28rem .65rem;
+                border:1.5px solid rgba(26,10,0,.2);color:rgba(26,10,0,.5);">Motion design</span>
+          <span style="font-family:'Unbounded',sans-serif;font-size:.52rem;padding:.28rem .65rem;
+                border:1.5px solid rgba(26,10,0,.2);color:rgba(26,10,0,.5);">Charte graphique</span>
+        </div>
+      </div>
+
+      <!-- Résultats -->
+      <div style="padding:1.4rem;border:1.5px solid rgba(26,10,0,.15);
+           background:rgba(26,10,0,.03);margin-top:1.5rem;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:.52rem;font-weight:700;
+             letter-spacing:.2em;text-transform:uppercase;color:#8b1a1a;margin-bottom:.6rem;">
+          Résultats
+        </div>
+        <p style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;
+             line-height:1.6;color:rgba(26,10,0,.65);">
+          Deux variantes de logo (texte + monogramme HC) + identité visuelle complète avec diagonales colorées caractéristiques.
+        </p>
+      </div>
+
+      <!-- Lien site -->
+      <a href="https://www.hors-champ.media" target="_blank"
+         style="display:inline-flex;align-items:center;gap:.7rem;
+         border:1.5px solid rgba(26,10,0,.25);padding:.8rem 1.4rem;
+         font-family:'Unbounded',sans-serif;font-size:.58rem;font-weight:400;
+         letter-spacing:.15em;text-transform:uppercase;
+         text-decoration:none;cursor:none;transition:all .28s;
+         color:rgba(26,10,0,.7);margin-top:1.4rem;display:inline-flex;"
+         onmouseover="this.style.background='#8b1a1a';this.style.color='#f5f2dc';this.style.borderColor='#8b1a1a'"
+         onmouseout="this.style.background='transparent';this.style.color='rgba(26,10,0,.7)';this.style.borderColor='rgba(26,10,0,.25)'">
+        Voir le média <span>↗</span>
+      </a>
+    </div>
+
+    <!-- Colonne visuels -->
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <!-- 📸 IMAGE 1 — Logo principal : remplace src="ton-logo-horschamp.png" -->
+      <div style="overflow:hidden;position:relative;">
+        <img id="horschamp-img-1"
+             src="logo_hors-champ_COULEUR HC.png"
+             alt="Logo Hors Champ"
+             style="width:100%;display:block;object-fit:cover;transition:transform .6s ease;"
+             onmouseover="this.style.transform='scale(1.04)'"
+             onmouseout="this.style.transform='scale(1)'">
+        <p style="font-family:'Unbounded',sans-serif;font-size:.5rem;font-weight:400;
+             letter-spacing:.14em;text-transform:uppercase;color:rgba(26,10,0,.35);
+             margin-top:.4rem;padding-left:.2rem;">Logo principal</p>
+      </div>
+      <!-- 📸 IMAGE 2 — Charte / motion : remplace src="ta-charte-horschamp.png" -->
+      <div style="overflow:hidden;position:relative;">
+        <img id="horschamp-img-2"
+             src="logo_hors-champ_COULEUR FT.png"
+             alt="Charte graphique Hors Champ"
+             style="width:100%;display:block;object-fit:cover;transition:transform .6s ease;"
+             onmouseover="this.style.transform='scale(1.04)'"
+             onmouseout="this.style.transform='scale(1)'">
+        <p style="font-family:'Unbounded',sans-serif;font-size:.5rem;font-weight:400;
+             letter-spacing:.14em;text-transform:uppercase;color:rgba(26,10,0,.35);
+             margin-top:.4rem;padding-left:.2rem;">Charte graphique & Motion design</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ================================================================
+     PAGE : CONTACT — DA crème du site
+================================================================ -->
+<div id="page-contact" class="page">
+
+  <div style="max-width:1200px;margin:0 auto;padding:9rem 3.5rem 5rem;">
+
+    <div class="reveal on" style="margin-bottom:5rem;">
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--orange);">04 /</span>
+        <h1 style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(3rem,7vw,5.5rem);
+             letter-spacing:-.03em;text-transform:uppercase;color:var(--dark);line-height:1;">Contact</h1>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;" class="reveal on">
+
+      <!-- Gauche : infos -->
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-weight:900;font-style:italic;
+             font-size:clamp(2.8rem,5vw,4.5rem);line-height:.95;margin-bottom:2rem;">
+          <span style="color:var(--dark);display:block;">Travaillons</span>
+          <em style="color:var(--orange);display:block;">ensemble</em>
+        </div>
+        <p style="font-size:.9rem;line-height:1.82;color:rgba(18,9,0,.5);max-width:360px;margin-bottom:3rem;">
+          Disponible pour des projets créatifs, des stages et des collaborations.
+          Parlons de tes besoins en design et communication visuelle.
+        </p>
+        <div style="display:flex;flex-direction:column;">
+          <a href="mailto:gaignetgabriel@gmail.com"
+             style="display:flex;align-items:center;gap:1.2rem;padding:1.3rem 0;
+             border-bottom:1px solid rgba(18,9,0,.1);text-decoration:none;
+             color:var(--dark);cursor:none;position:relative;transition:color .25s;">
+            <div style="width:40px;height:40px;border:1.5px solid rgba(18,9,0,.15);
+                 display:flex;align-items:center;justify-content:center;flex-shrink:0;">✉</div>
+            <div>
+              <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                   text-transform:uppercase;color:rgba(18,9,0,.35);margin-bottom:.2rem;">Email</div>
+              <div style="font-size:.88rem;color:rgba(18,9,0,.75);">gaignetgabriel@gmail.com</div>
+            </div>
+            <span style="position:absolute;right:0;color:rgba(18,9,0,.2);">↗</span>
+          </a>
+          <a href="tel:0760095693"
+             style="display:flex;align-items:center;gap:1.2rem;padding:1.3rem 0;
+             border-bottom:1px solid rgba(18,9,0,.1);text-decoration:none;
+             color:var(--dark);cursor:none;position:relative;transition:color .25s;">
+            <div style="width:40px;height:40px;border:1.5px solid rgba(18,9,0,.15);
+                 display:flex;align-items:center;justify-content:center;flex-shrink:0;">☎</div>
+            <div>
+              <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                   text-transform:uppercase;color:rgba(18,9,0,.35);margin-bottom:.2rem;">Téléphone</div>
+              <div style="font-size:.88rem;color:rgba(18,9,0,.75);">07 60 09 56 93</div>
+            </div>
+            <span style="position:absolute;right:0;color:rgba(18,9,0,.2);">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/gabriel-gaignet-bb92803a3/" target="_blank"
+             style="display:flex;align-items:center;gap:1.2rem;padding:1.3rem 0;
+             border-bottom:1px solid rgba(18,9,0,.1);text-decoration:none;
+             color:var(--dark);cursor:none;position:relative;transition:color .25s;">
+            <div style="width:40px;height:40px;border:1.5px solid rgba(18,9,0,.15);
+                 display:flex;align-items:center;justify-content:center;flex-shrink:0;
+                 font-family:'Unbounded',sans-serif;font-size:.65rem;font-weight:700;">in</div>
+            <div>
+              <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                   text-transform:uppercase;color:rgba(18,9,0,.35);margin-bottom:.2rem;">LinkedIn</div>
+              <div style="font-size:.88rem;color:rgba(18,9,0,.75);">Gabriel Gaignet</div>
+            </div>
+            <span style="position:absolute;right:0;color:rgba(18,9,0,.2);">↗</span>
+          </a>
+          <div style="display:flex;align-items:center;gap:1.2rem;padding:1.3rem 0;
+               border-bottom:1px solid rgba(18,9,0,.1);">
+            <div style="width:40px;height:40px;border:1.5px solid rgba(18,9,0,.15);
+                 display:flex;align-items:center;justify-content:center;flex-shrink:0;">📍</div>
+            <div>
+              <div style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.18em;
+                   text-transform:uppercase;color:rgba(18,9,0,.35);margin-bottom:.2rem;">Localisation</div>
+              <div style="font-size:.88rem;color:rgba(18,9,0,.75);">Cesson-Sévigné, Bretagne</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Droite : formulaire → gaignetgabriel@gmail.com via Formspree -->
+      <div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;
+             color:var(--dark);margin-bottom:2rem;">Envoie-moi un message</p>
+        <form id="contact-form" action="https://formspree.io/f/xkgnobwa"
+              method="POST" onsubmit="handleFormSubmit(event)">
+          <div style="margin-bottom:1.2rem;">
+            <label style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.2em;
+                   text-transform:uppercase;color:rgba(18,9,0,.4);display:block;margin-bottom:.45rem;">Nom</label>
+            <input type="text" name="name" placeholder="Jean Dupont" required
+              style="width:100%;background:rgba(18,9,0,.03);border:1.5px solid rgba(18,9,0,.12);
+              color:var(--dark);font-family:'DM Sans',sans-serif;font-size:.9rem;
+              padding:.85rem 1rem;outline:none;cursor:none;transition:border-color .25s;"
+              onfocus="this.style.borderColor='var(--orange)'"
+              onblur="this.style.borderColor='rgba(18,9,0,.12)'">
+          </div>
+          <div style="margin-bottom:1.2rem;">
+            <label style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.2em;
+                   text-transform:uppercase;color:rgba(18,9,0,.4);display:block;margin-bottom:.45rem;">Email</label>
+            <input type="email" name="email" placeholder="jean@exemple.com" required
+              style="width:100%;background:rgba(18,9,0,.03);border:1.5px solid rgba(18,9,0,.12);
+              color:var(--dark);font-family:'DM Sans',sans-serif;font-size:.9rem;
+              padding:.85rem 1rem;outline:none;cursor:none;transition:border-color .25s;"
+              onfocus="this.style.borderColor='var(--orange)'"
+              onblur="this.style.borderColor='rgba(18,9,0,.12)'">
+          </div>
+          <div style="margin-bottom:1.8rem;">
+            <label style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.2em;
+                   text-transform:uppercase;color:rgba(18,9,0,.4);display:block;margin-bottom:.45rem;">Message</label>
+            <textarea name="message" placeholder="Bonjour Gabriel…" required
+              style="width:100%;height:150px;resize:none;
+              background:rgba(18,9,0,.03);border:1.5px solid rgba(18,9,0,.12);
+              color:var(--dark);font-family:'DM Sans',sans-serif;font-size:.9rem;
+              padding:.85rem 1rem;outline:none;cursor:none;transition:border-color .25s;"
+              onfocus="this.style.borderColor='var(--orange)'"
+              onblur="this.style.borderColor='rgba(18,9,0,.12)'"></textarea>
+          </div>
+          <input type="hidden" name="_replyto" value="gaignetgabriel@gmail.com">
+          <input type="hidden" name="_subject" value="Nouveau message — Portfolio Gabriel Gaignet">
+          <button type="submit" id="form-btn"
+            style="width:100%;background:var(--orange);color:var(--cream);
+            font-family:'Unbounded',sans-serif;font-size:.65rem;font-weight:700;
+            letter-spacing:.18em;text-transform:uppercase;padding:1.15rem;
+            border:none;cursor:none;transition:background .28s;">Envoyer →</button>
+        </form>
+        <div id="form-success"
+             style="display:none;margin-top:1.5rem;padding:1.2rem 1.5rem;
+             background:rgba(232,83,10,.08);border:1.5px solid rgba(232,83,10,.3);
+             font-family:'Playfair Display',serif;font-style:italic;
+             font-size:1rem;color:var(--dark);line-height:1.6;">
+          ✦ Message envoyé ! Gabriel te répondra très vite.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MARQUEE CONTACT ME — en bas de page -->
+  <div style="background:var(--orange);overflow:hidden;padding:.9rem 0;">
+    <div style="display:flex;gap:2.5rem;white-space:nowrap;
+         animation:ticker 20s linear infinite;width:max-content;">
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+      <span style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--cream);flex-shrink:0;">Contact me</span><span style="color:rgba(245,237,224,.4);"> ✦ </span>
+    </div>
+  </div>
+</div>
+<!-- ================================================================
+     PROJECT PAGE : LA PALETTE GOURMANDE
+================================================================ -->
+<div id="page-proj-palette" class="page proj-page pp-palette">
+  <div class="pp-hero">
+    <div class="pp-hero-num">01</div>
+    <!-- 🖼 LOGO PALETTE GOURMANDE — remplace le src par ton logo ex: src="images/logo-palette.png" -->
+    <img id="logo-palette"
+         src="logo la palette gourmande.png"
+         alt="Logo La Palette Gourmande"
+         style="height:160px;width:auto;object-fit:contain;margin-bottom:1.5rem;display:block;">
+    <span class="pp-tag">Projet scolaire · Restaurant fictif · Identité visuelle</span>
+    <h2 class="pp-title">La Palette<br>Gourmande</h2>
+    <p class="pp-sub">Quand la cuisine devient une œuvre d'art</p>
+  </div>
+  <div class="pp-divider"></div>
+  <div class="pp-body">
+    <div class="pp-col-desc">
+      <p class="lead">Un restaurant fictif à l'intersection de la gastronomie et de l'art visuel, où chaque plat est une véritable œuvre artistique.</p>
+      <p>J'ai développé l'univers complet de La Palette Gourmande : logo, charte graphique, palette de couleurs et wireframe d'un site web de réservation. L'identité s'inspire du monde de la peinture — symbolisé par une palette d'artiste.</p>
+      <p>Couleurs dominantes : vert forêt profond (#065603) et or, qui évoquent le luxe sobre et la nature généreuse. Les typographies choisies (Amoresa + Libre Baskerville) renforcent l'élégance du projet.</p>
+      <p>Le parcours utilisateur a été pensé de A à Z : arrivée sur la page d'accueil, découverte du concept, consultation du menu, réservation en ligne.</p>
+      <div class="tools-lbl">Direction artistique</div>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.6rem;align-items:center;">
+        <div style="width:32px;height:32px;border-radius:50%;background:#065603;"></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#c9a84c;"></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#f5ede0;border:1px solid rgba(201,168,76,.4)"></div>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:rgba(245,237,224,.55);margin-left:.5rem;">Vert forêt · Or · Crème</span>
+      </div>
+      <div class="tools-lbl" style="margin-top:1.8rem;">Outils utilisés</div>
+      <div class="chips">
+        <span class="chip">Figma</span>
+        <span class="chip">Wireframing</span>
+        <span class="chip">Identité visuelle</span>
+        <span class="chip">Charte graphique</span>
+        <span class="chip">Typographie</span>
+      </div>
+      <div class="result-box">
+        <p class="result-lbl">Résultats</p>
+        <p class="result-txt">Identité de marque cohérente, maquette fonctionnelle du parcours utilisateur (accueil → réservation) et persona cible défini.</p>
+      </div>
+      <a href="https://www.figma.com/proto/5bTnSkgcIbs7No5oqMOXY1/Untitled?node-id=20-338&p=f&t=HSBpFDg1054Jy4M0-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1" target="_blank" class="pp-cta">Voir sur Figma <span>↗</span></a>
+    </div>
+    <div class="pp-col-vis">
+      <div style="padding:2rem;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-style:italic;color:#c9a84c;line-height:1.1;">La Palette<br>Gourmande</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,237,224,.35);margin-top:1rem;">Maquette Figma · Wireframe</div>
+        <div style="margin-top:1.5rem;font-family:'DM Sans',sans-serif;font-style:italic;font-size:.88rem;color:rgba(245,237,224,.45);">« Quand la cuisine devient une œuvre d'art »</div>
+      </div>
+      <div style="padding:1.5rem;background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.15);">
+        <div style="font-family:'Unbounded',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:#c9a84c;margin-bottom:1rem;">Persona cible</div>
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:rgba(245,237,224,.7);line-height:1.6;">Sophie Martin, 32 ans — directrice artistique à Lyon. Passionnée d'esthétique, elle réserve en ligne et cherche un lieu instagrammable.</div>
+      </div>
+      <!-- 📸 IMAGE LIBRE — remplace le src par ton image : src="ton-image.jpg" -->
+      <img id="palette-extra-img"
+           src="moodboard palette gourmande.png"
+           alt="Visuel projet La Palette Gourmande"
+           style="width:100%;display:block;object-fit:cover;aspect-ratio:4/3;margin-top:.2rem;">
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PROJECT PAGE : ELYON
+================================================================ -->
+<div id="page-proj-elyon" class="page proj-page pp-elyon">
+  <div class="pp-hero">
+    <div class="pp-hero-num">02</div>
+    <!-- 🖼 LOGO ELYON — remplace le src par ton logo ex: src="images/logo-elyon.png" -->
+    <img id="logo-elyon"
+         src="logo elyon.png"
+         alt="Logo Elyon"
+         style="height:100px;width:auto;object-fit:contain;margin-bottom:1.5rem;display:block;">
+    <span class="pp-tag">Projet scolaire · Semelle connectée · Charte graphique + App</span>
+    <h2 class="pp-title">ELYON</h2>
+    <p class="pp-sub">La performance intelligente, à chaque pas</p>
+  </div>
+  <div class="pp-divider"></div>
+  <div class="pp-body">
+    <div class="pp-col-desc">
+      <p class="lead">Une semelle intelligente qui associe technologie de pointe et confort au service du bien-être et de la performance sportive.</p>
+      <p>J'ai développé la charte graphique complète du projet Elyon : logo à l'iconographie gréco-mythologique (pied ailé), palette bleu marine profond et or, typographies premium. L'identité traduit une vision haut de gamme — qualité, clarté, performance.</p>
+      <p>Ma réalisation personnelle est une application mobile conçue en collaboration avec l'IA (Figma Make), permettant de visualiser en temps réel les données captées par la semelle (pression, posture, impact) et d'obtenir des recommandations personnalisées.</p>
+      <div class="tools-lbl">Direction artistique</div>
+      <div style="display:flex;gap:.8rem;align-items:center;margin-top:.6rem;">
+        <div style="width:32px;height:32px;border-radius:50%;background:#1a3a6b;"></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#b8960c;"></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#f0ead8;border:1px solid rgba(26,58,107,.3)"></div>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:rgba(26,15,0,.5);margin-left:.5rem;">Bleu marine · Or · Crème</span>
+      </div>
+      <div class="tools-lbl" style="margin-top:1.8rem;">Outils utilisés</div>
+      <div class="chips">
+        <span class="chip">Figma</span><span class="chip">Figma Make</span><span class="chip">IA générative</span><span class="chip">UX / UI</span><span class="chip">Charte graphique</span>
+      </div>
+      <div class="result-box">
+        <p class="result-lbl">Résultats</p>
+        <p class="result-txt">Charte graphique premium cohérente et application mobile interactive avec dashboard santé & performance en temps réel.</p>
+      </div>
+      <a href="https://beam-grub-60636529.figma.site" target="_blank" class="pp-cta">Voir l'application <span>↗</span></a>
+      <a href="elyon_charte_graphique.pdf" download="Elyon_Charte_Graphique.pdf" class="pp-cta" style="margin-top:.6rem;display:inline-flex;">
+        ↓ Télécharger la charte graphique (PDF)
+      </a>
+    </div>
+    <div class="pp-col-vis">
+      <div style="background:rgba(26,58,107,.06);border:1px solid rgba(26,58,107,.15);padding:2rem;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:.52rem;font-style:normal;letter-spacing:.15em;text-transform:uppercase;color:#b8960c;margin-bottom:1rem;">Identité de marque</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:3rem;font-weight:900;color:#1a3a6b;letter-spacing:-.02em;line-height:1;">ELYON</div>
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:.88rem;color:rgba(26,15,0,.4);margin-top:.5rem;">Θεϊκή Απόδοση · Ανθρώπινη Ντάσια</div>
+        <div style="margin-top:1.5rem;font-family:'DM Sans',sans-serif;font-size:.85rem;color:rgba(26,15,0,.5);line-height:1.7;">La semelle intègre des capteurs qui mesurent l'impact, la pression et la posture. Son gel liquide réactif s'adapte à chaque pas.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
+        <div style="padding:1.2rem;background:rgba(26,58,107,.05);border:1px solid rgba(26,58,107,.1);text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#1a3a6b;font-style:italic;">2025</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:.48rem;color:rgba(26,15,0,.35);letter-spacing:.1em;text-transform:uppercase;">Année</div>
+        </div>
+        <div style="padding:1.2rem;background:rgba(184,150,12,.07);border:1px solid rgba(184,150,12,.18);text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#b8960c;font-style:italic;">IA</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:.48rem;color:rgba(26,15,0,.35);letter-spacing:.1em;text-transform:uppercase;">Approche</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PROJECT PAGE : DECATHLON RE:MOVE
+================================================================ -->
+<div id="page-proj-deca" class="page proj-page pp-deca">
+  <div class="pp-hero">
+    <div class="pp-hero-num" style="color:rgba(255,255,255,.04)">03</div>
+    <!-- 🖼 LOGO DECATHLON — remplace le src par ton logo ex: src="images/logo-decathlon.png" -->
+    <img id="logo-deca"
+         src="decatlhon logo.png"
+         alt="Logo Decathlon RE:MOVE"
+         style="height:70px;width:auto;object-fit:contain;margin-bottom:1.5rem;display:block;">
+    <span class="pp-tag">Challenge 48H · Decathlon · Campagne publicitaire</span>
+    <h2 class="pp-title">RE:MOVE</h2>
+    <p class="pp-sub">Le mouvement nous unit — Bougeons ensemble, près de chez vous</p>
+  </div>
+  <div class="pp-divider"></div>
+  <div class="pp-body">
+    <div class="pp-col-desc">
+      <p class="lead">Une campagne pour briser l'isolement des seniors par le sport collectif, imaginée en 48 heures chrono.</p>
+      <p>Dans le cadre d'un challenge intensif de 48 heures, j'ai conçu une campagne publicitaire complète pour une nouvelle gamme Decathlon dédiée aux seniors actifs. L'objectif : les encourager à pratiquer une activité physique ensemble et lutter contre l'isolement social.</p>
+      <p>Deux supports complets : une affiche grand format mise en situation dans un centre commercial, et une annonce presse intégrée dans un magazine lifestyle. Les deux visuels jouent sur des lignes dynamiques colorées (bleu/violet/rose) qui symbolisent l'énergie et le mouvement.</p>
+      <div class="tools-lbl">Outils utilisés</div>
+      <div class="chips">
+        <span class="chip">Adobe Photoshop</span><span class="chip">Illustrator</span><span class="chip">Retouche photo</span><span class="chip">Montage pub</span><span class="chip">IA générative</span>
+      </div>
+      <div class="result-box">
+        <p class="result-lbl">Résultats</p>
+        <p class="result-txt">Deux supports cohérents livrés en 48H — affiche grand format centre commercial + annonce presse magazine lifestyle.</p>
+      </div>
+    </div>
+    <div class="pp-col-vis">
+      <div class="pp-vis">
+        <img src="affiche 2 decatlhon.png" alt="Affiche RE:MOVE Decathlon">
+        <p class="pp-vis-cap">Affiche campagne — Bougeons ensemble</p>
+      </div>
+      <div class="pp-vis">
+        <img src="Annonce presse decathlon - Copie.png" alt="Annonce presse RE:MOVE">
+        <p class="pp-vis-cap">Annonce presse — Magazine lifestyle</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PROJECT PAGE : ETHIK WEAR
+================================================================ -->
+<div id="page-proj-ethik" class="page proj-page pp-ethik">
+  <div class="pp-hero">
+    <div class="pp-hero-num">04</div>
+    <!-- 🖼 LOGO ETHIK WEAR — remplace le src par ton logo ex: src="images/logo-ethik.png" -->
+    <img id="logo-ethik"
+         src="logo ethik wear.png"
+         alt="Logo Ethik Wear"
+         style="height:70px;width:auto;object-fit:contain;margin-bottom:1.5rem;display:block;">
+    <span class="pp-tag">Projet scolaire · Mode éco-responsable · Affiche publicitaire</span>
+    <h2 class="pp-title">Ethik Wear</h2>
+    <p class="pp-sub">Marque éco-responsable de prêt-à-porter en cuir</p>
+  </div>
+  <div class="pp-divider"></div>
+  <div class="pp-body">
+    <div class="pp-col-desc">
+      <p class="lead">Une marque de mode engagée, spécialisée dans le cuir et les matières nobles éco-responsables.</p>
+      <p>Ethik Wear est une marque fictive de mode haut de gamme positionnée sur un luxe accessible qui respecte la faune et l'environnement. Son univers graphique joue sur la tension entre la sauvagerie naturelle et le raffinement du textile.</p>
+      <p>Ma réalisation est une affiche publicitaire à fort impact visuel : un mannequin en tenue léopard dans une savane africaine, aux côtés d'un guépard. L'image brute de la nature comme miroir de la mode éthique.</p>
+      <p>Le fond crème ivoire (#f5ede0), le bordeaux profond (#4a0c0c) et la typographie manuscrite brute composent une direction artistique distinctive et mémorable.</p>
+      <div class="ethik-blockquote">« Le sauvage nous observe.<br>Nous avons choisi le respect. »</div>
+      <div class="tools-lbl">Outils utilisés</div>
+      <div class="chips">
+        <span class="chip">Adobe Photoshop</span><span class="chip">Compositing</span><span class="chip">Retouche photo</span><span class="chip">Typographie créative</span><span class="chip">IA générative</span>
+      </div>
+      <div class="tools-lbl" style="margin-top:1.5rem;">Direction artistique</div>
+      <div style="display:flex;gap:.8rem;align-items:center;margin-top:.6rem;">
+        <div style="width:32px;height:32px;border-radius:50%;background:#f5ede0;border:1.5px solid rgba(74,12,12,.3)"></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#4a0c0c;"></div>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:rgba(26,15,0,.5);margin-left:.5rem;">Ivoire · Bordeaux</span>
+      </div>
+      <a href="ethik_wear_identite_visuelle.pdf" download="Ethik_Wear_Identite_Visuelle.pdf" class="pp-cta" style="margin-top:1.8rem;display:inline-flex;">
+        ↓ Télécharger l'identité visuelle (PDF)
+      </a>
+    </div>
+    <div class="pp-col-vis">
+      <div class="pp-vis">
+        <img src="affiche ethik wear P3.png" alt="Affiche Ethik Wear">
+        <p class="pp-vis-cap">Affiche publicitaire — Le sauvage nous observe</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PROJECT PAGE : KUSHIMA TEA
+================================================================ -->
+<div id="page-proj-kushima" class="page proj-page" style="background:#f0ead4;color:#1e1208;">
+
+  <!-- ===== HERO ===== -->
+  <div style="background:#2d4a1e;min-height:55vh;display:flex;flex-direction:column;
+       justify-content:flex-end;padding:9rem 3.5rem 4rem;position:relative;overflow:hidden;">
+
+    <!-- SVG décoratif botanique -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.15;"
+         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+      <path d="M-10 550 Q100 420 80 300 Q60 180 160 120" stroke="#c8d89a" stroke-width="2" fill="none"/>
+      <ellipse cx="80"  cy="300" rx="30" ry="13" fill="#c8d89a" transform="rotate(-35 80 300)"/>
+      <ellipse cx="110" cy="230" rx="24" ry="10" fill="#c8d89a" transform="rotate(-55 110 230)"/>
+      <ellipse cx="140" cy="170" rx="18" ry="8"  fill="#c8d89a" transform="rotate(-45 140 170)"/>
+      <path d="M1210 80 Q1090 200 1120 340 Q1150 440 1060 490" stroke="#c8d89a" stroke-width="2" fill="none"/>
+      <ellipse cx="1120" cy="340" rx="28" ry="12" fill="#c8d89a" transform="rotate(28 1120 340)"/>
+      <ellipse cx="1080" cy="410" rx="22" ry="10" fill="#c8d89a" transform="rotate(42 1080 410)"/>
+      <ellipse cx="1060" cy="470" rx="17" ry="8"  fill="#c8d89a" transform="rotate(32 1060 470)"/>
+      <ellipse cx="350"  cy="70"  rx="22" ry="9"  fill="#c8d89a" transform="rotate(18 350 70)"  opacity=".7"/>
+      <ellipse cx="860"  cy="520" rx="25" ry="11" fill="#c8d89a" transform="rotate(-22 860 520)" opacity=".6"/>
+      <ellipse cx="620"  cy="40"  rx="16" ry="7"  fill="#c8d89a" transform="rotate(48 620 40)"  opacity=".5"/>
+      <circle  cx="1050" cy="140" r="110" stroke="#c8d89a" stroke-width="1" fill="none" opacity=".25"/>
+      <circle  cx="150"  cy="460" r="75"  stroke="#c8d89a" stroke-width="1" fill="none" opacity=".2"/>
+      <!-- tasse stylisée -->
+      <path d="M560 460 Q560 490 590 490 L630 490 Q660 490 660 460 L660 440 L560 440 Z"
+            stroke="#c8d89a" stroke-width="1.5" fill="none" opacity=".4"/>
+      <path d="M660 455 Q680 455 680 465 Q680 475 660 475" stroke="#c8d89a" stroke-width="1.5" fill="none" opacity=".4"/>
+      <path d="M590 440 Q595 420 600 415" stroke="#c8d89a" stroke-width="1.5" fill="none" opacity=".3"/>
+      <path d="M610 440 Q612 418 616 412" stroke="#c8d89a" stroke-width="1.5" fill="none" opacity=".3"/>
+    </svg>
+
+    <!-- Logo -->
+    <img id="logo-kushima"
+         src="Kusmi-Tea_logo.png"
+         alt="Logo Kushima Tea"
+         style="height:58px;width:auto;object-fit:contain;margin-bottom:1.5rem;display:block;
+                filter:brightness(0) invert(1) opacity(.85);">
+    <!-- Tag -->
+    <span style="font-family:'Unbounded',sans-serif;font-size:.56rem;font-weight:400;
+          letter-spacing:.22em;text-transform:uppercase;padding:.3rem .9rem;
+          border:1.5px solid rgba(200,216,154,.3);color:rgba(200,216,154,.7);
+          display:inline-block;margin-bottom:1.3rem;background:rgba(200,216,154,.07);">
+      05 — Analyse de marque · Photographie · Direction artistique
+    </span>
+    <!-- Titre -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:400;font-style:italic;
+         font-size:clamp(3.5rem,8vw,7rem);line-height:.92;letter-spacing:-.02em;
+         color:#f0ead4;margin-bottom:.5rem;">Kushima Tea</h2>
+    <p style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-style:italic;
+         color:rgba(200,216,154,.5);margin-top:.5rem;letter-spacing:.06em;">
+      Organic · Natural · Seasonal
+    </p>
+  </div>
+
+  <!-- Barre accent moutarde -->
+  <div style="height:4px;background:linear-gradient(to right,#d4851a,#8a5812,transparent);"></div>
+
+  <!-- ===== BODY ===== -->
+  <div style="max-width:1200px;margin:0 auto;padding:5rem 3.5rem 7rem;">
+
+    <!-- Description + Moodboard -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-bottom:5rem;">
+
+      <!-- Description -->
+      <div>
+        <p style="font-family:'Unbounded',sans-serif;font-size:.58rem;font-weight:700;
+             letter-spacing:.22em;text-transform:uppercase;color:#3d6b2a;margin-bottom:1.5rem;">
+          Le projet
+        </p>
+        <p style="font-family:'Playfair Display',serif;font-size:1.15rem;font-style:italic;
+             line-height:1.7;color:rgba(30,18,8,.85);margin-bottom:1rem;">
+          Analyser une marque, s'imprégner de son univers naturel, puis le sublimer à travers une campagne saisonnière et photographique.
+        </p>
+        <p style="font-size:.9rem;line-height:1.9;color:rgba(30,18,8,.58);margin-bottom:.9rem;">
+          Ce projet repose sur une analyse approfondie de la marque Kushima Tea — étude de ses publications, de sa direction artistique et de ses codes visuels — afin d'en comprendre l'identité avant de la prolonger avec cohérence.
+        </p>
+        <p style="font-size:.9rem;line-height:1.9;color:rgba(30,18,8,.58);margin-bottom:.9rem;">
+          Nous avons conçu une campagne visuelle articulée autour des saisons, pensée comme une véritable exposition photographique. Chaque saison devient un territoire d'expression à part entière, valorisant l'authenticité et la poésie de la marque.
+        </p>
+        <p style="font-size:.9rem;line-height:1.9;color:rgba(30,18,8,.58);">
+          J'ai personnellement réalisé les photographies pour les saisons
+          <strong style="color:#2d4a1e;">Automne</strong> et
+          <strong style="color:#2d4a1e;">Hiver</strong>,
+          de la prise de vue à la retouche finale.
+        </p>
+
+        <!-- Outils -->
+        <div style="margin-top:2rem;">
+          <p style="font-family:'Unbounded',sans-serif;font-size:.5rem;letter-spacing:.2em;
+               text-transform:uppercase;color:rgba(30,18,8,.38);margin-bottom:.7rem;">Outils</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+            <span style="font-family:'Unbounded',sans-serif;font-size:.5rem;padding:.3rem .7rem;
+                  border:1.5px solid rgba(61,107,42,.25);color:rgba(30,18,8,.5);">Photographie</span>
+            <span style="font-family:'Unbounded',sans-serif;font-size:.5rem;padding:.3rem .7rem;
+                  border:1.5px solid rgba(61,107,42,.25);color:rgba(30,18,8,.5);">Adobe Lightroom</span>
+            <span style="font-family:'Unbounded',sans-serif;font-size:.5rem;padding:.3rem .7rem;
+                  border:1.5px solid rgba(61,107,42,.25);color:rgba(30,18,8,.5);">Adobe Photoshop</span>
+            <span style="font-family:'Unbounded',sans-serif;font-size:.5rem;padding:.3rem .7rem;
+                  border:1.5px solid rgba(61,107,42,.25);color:rgba(30,18,8,.5);">Direction artistique</span>
+            <span style="font-family:'Unbounded',sans-serif;font-size:.5rem;padding:.3rem .7rem;
+                  border:1.5px solid rgba(61,107,42,.25);color:rgba(30,18,8,.5);">Analyse de marque</span>
+          </div>
+        </div>
+
+        <!-- Résultats -->
+        <div style="padding:1.4rem;border:1.5px solid rgba(61,107,42,.2);
+             background:rgba(61,107,42,.05);margin-top:1.5rem;border-left:3px solid #3d6b2a;">
+          <p style="font-family:'Unbounded',sans-serif;font-size:.5rem;font-weight:700;
+               letter-spacing:.2em;text-transform:uppercase;color:#3d6b2a;margin-bottom:.6rem;">Résultats</p>
+          <p style="font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;
+               line-height:1.6;color:rgba(30,18,8,.65);">
+            Deux séries photographiques (automne & hiver) restituant l'univers sensoriel et organique de Kushima Tea, avec retouche professionnelle avant/après.
+          </p>
+        </div>
+      </div>
+
+      <!-- Moodboard -->
+      <div>
+        <p style="font-family:'Unbounded',sans-serif;font-size:.58rem;font-weight:700;
+             letter-spacing:.22em;text-transform:uppercase;color:#3d6b2a;margin-bottom:1.2rem;">
+          Moodboard de la marque
+        </p>
+        <!-- 📸 MOODBOARD — remplace src="kushima-moodboard.jpg" -->
+        <div style="overflow:hidden;position:relative;border:1.5px solid rgba(61,107,42,.18);">
+          <img id="kushima-moodboard"
+               src="moodboard_kushima_thea.png"
+               alt="Moodboard Kushima Tea"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:16/9;
+               transition:transform .6s ease;"
+               onmouseover="this.style.transform='scale(1.03)'"
+               onmouseout="this.style.transform='scale(1)'">
+          <div style="position:absolute;bottom:0;left:0;right:0;
+               background:linear-gradient(to top,rgba(45,74,30,.65),transparent);
+               padding:1.2rem .8rem .6rem;">
+            <p style="font-family:'Unbounded',sans-serif;font-size:.48rem;letter-spacing:.14em;
+                 text-transform:uppercase;color:rgba(240,234,212,.65);">Direction artistique · Kushima Tea</p>
+          </div>
+        </div>
+        <!-- Palette -->
+        <div style="margin-top:1rem;padding:1rem 1.2rem;background:rgba(61,107,42,.06);
+             border:1.5px solid rgba(61,107,42,.14);">
+          <p style="font-family:'Unbounded',sans-serif;font-size:.48rem;letter-spacing:.16em;
+               text-transform:uppercase;color:rgba(30,18,8,.38);margin-bottom:.75rem;">Palette</p>
+          <div style="display:flex;gap:.6rem;align-items:center;">
+            <div title="Vert foncé"   style="width:26px;height:26px;border-radius:50%;background:#2d4a1e;"></div>
+            <div title="Vert olive"   style="width:26px;height:26px;border-radius:50%;background:#6b7c3a;"></div>
+            <div title="Moutarde"     style="width:26px;height:26px;border-radius:50%;background:#d4851a;"></div>
+            <div title="Brun chaud"   style="width:26px;height:26px;border-radius:50%;background:#3d1f0a;"></div>
+            <div title="Crème"        style="width:26px;height:26px;border-radius:50%;background:#f0ead4;border:1.5px solid rgba(61,107,42,.25);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ SAISON AUTOMNE ══════════════ -->
+    <div style="border-top:1.5px solid rgba(61,107,42,.18);padding-top:4rem;margin-bottom:4.5rem;">
+      <div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:2.5rem;">
+        <div style="width:9px;height:9px;border-radius:50%;background:#d4851a;flex-shrink:0;"></div>
+        <span style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.2vw,2.6rem);
+             font-weight:900;font-style:italic;color:#1e1208;">Saison</span>
+        <span style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.2vw,2.6rem);
+             font-weight:900;font-style:italic;color:#d4851a;">Automne</span>
+        <div style="flex:1;height:1.5px;background:rgba(212,133,26,.2);"></div>
+      </div>
+
+      <!-- Avant retouche automne -->
+      <p style="font-family:'Unbounded',sans-serif;font-size:.52rem;letter-spacing:.2em;
+           text-transform:uppercase;color:rgba(30,18,8,.35);margin-bottom:1rem;
+           padding-left:.8rem;border-left:2px solid rgba(212,133,26,.45);">Avant retouche</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.8rem;">
+        <!-- 📸 AUTOMNE AVANT 1 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.12);">
+          <img id="automne-avant-1" src="automne_vue_face_1.png"
+               alt="Automne avant retouche 1"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:3/2;
+               filter:saturate(.65);transition:all .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <!-- 📸 AUTOMNE AVANT 2 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.12);">
+          <img id="automne-avant-2" src="automne_vue_face_2.jpg"
+               alt="Automne avant retouche 2"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:3/2;
+               filter:saturate(.65);transition:all .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+
+      <!-- Après retouche automne -->
+      <p style="font-family:'Unbounded',sans-serif;font-size:.52rem;letter-spacing:.2em;
+           text-transform:uppercase;color:rgba(30,18,8,.35);margin-bottom:1rem;
+           padding-left:.8rem;border-left:2px solid #3d6b2a;">Après retouche</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+        <!-- 📸 AUTOMNE APRÈS 1 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.14);">
+          <img id="automne-apres-1" src="automne_vue_haut_1.png"
+               alt="Automne après retouche 1"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:4/5;transition:transform .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <!-- 📸 AUTOMNE APRÈS 2 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.14);">
+          <img id="automne-apres-2" src="automne_vue_haut_2.jpg"
+               alt="Automne après retouche 2"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:4/5;transition:transform .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <!-- 📸 AUTOMNE APRÈS 3 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.14);">
+          <img id="automne-apres-3" src="automne_vue_haut_3.png"
+               alt="Automne après retouche 3"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:4/5;transition:transform .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ SAISON HIVER ══════════════ -->
+    <div style="border-top:1.5px solid rgba(61,107,42,.18);padding-top:4rem;">
+      <div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:2.5rem;">
+        <div style="width:9px;height:9px;border-radius:50%;background:#4a7c9a;flex-shrink:0;"></div>
+        <span style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.2vw,2.6rem);
+             font-weight:900;font-style:italic;color:#1e1208;">Saison</span>
+        <span style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.2vw,2.6rem);
+             font-weight:900;font-style:italic;color:#4a7c9a;">Hiver</span>
+        <div style="flex:1;height:1.5px;background:rgba(74,124,154,.2);"></div>
+      </div>
+
+      <!-- Avant retouche hiver -->
+      <p style="font-family:'Unbounded',sans-serif;font-size:.52rem;letter-spacing:.2em;
+           text-transform:uppercase;color:rgba(30,18,8,.35);margin-bottom:1rem;
+           padding-left:.8rem;border-left:2px solid rgba(74,124,154,.45);">Avant retouche</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.8rem;">
+        <!-- 📸 HIVER AVANT 1 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.12);">
+          <img id="hiver-avant-1" src="hiver_vue_froid_1.png"
+               alt="Hiver avant retouche 1"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:9/16;
+               filter:saturate(.6) brightness(1.05);transition:all .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <!-- 📸 HIVER AVANT 2 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.12);">
+          <img id="hiver-avant-2" src="hiver_vue_chaud_1.png"
+               alt="Hiver avant retouche 2"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:9/16;
+               filter:saturate(.6) brightness(1.05);transition:all .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+
+      <!-- Après retouche hiver -->
+      <p style="font-family:'Unbounded',sans-serif;font-size:.52rem;letter-spacing:.2em;
+           text-transform:uppercase;color:rgba(30,18,8,.35);margin-bottom:1rem;
+           padding-left:.8rem;border-left:2px solid #4a7c9a;">Après retouche</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <!-- 📸 HIVER APRÈS 1 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.14);">
+          <img id="hiver-apres-1" src="hiver_vue_froid_2.jpg"
+               alt="Hiver après retouche 1"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:9/16;transition:transform .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <!-- 📸 HIVER APRÈS 2 — remplace src -->
+        <div style="overflow:hidden;border:1px solid rgba(61,107,42,.14);">
+          <img id="hiver-apres-2" src="hiver_vue_chaud_2.jpg"
+               alt="Hiver après retouche 2"
+               style="width:100%;display:block;object-fit:cover;aspect-ratio:9/16;transition:transform .5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+/* ---- CONTACT FORM — Formspree real email sending ---- */
+async function handleFormSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('contact-form');
+  const btn  = document.getElementById('form-btn');
+  const success = document.getElementById('form-success');
+
+  btn.textContent = 'Envoi en cours…';
+  btn.style.opacity = '.6';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      form.reset();
+      form.style.display = 'none';
+      success.style.display = 'block';
+    } else {
+      btn.textContent = 'Erreur — réessaie';
+      btn.style.opacity = '1';
+      btn.disabled = false;
+      btn.style.background = '#8b3a08';
+    }
+  } catch(err) {
+    btn.textContent = 'Erreur réseau';
+    btn.style.opacity = '1';
+    btn.disabled = false;
+  }
+}
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+}, {passive: true});
+// scale on interactive elements
+document.addEventListener('mouseover', e => {
+  if(e.target.closest('a,button')){
+    cur.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    cur.style.background = 'var(--burnt)';
+  }
+});
+document.addEventListener('mouseout', e => {
+  if(e.target.closest('a,button')){
+    cur.style.transform = 'translate(-50%,-50%) scale(1)';
+    cur.style.background = 'var(--orange)';
+  }
+});
+
+/* ---- GG PARALLAX LOGO ---- */
+const ggLogo = document.getElementById('gg-logo');
+let ggX = 0, ggY = 0, mx = window.innerWidth/2, my = window.innerHeight/2;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function ggRaf(){
+  const cx = window.innerWidth/2, cy = window.innerHeight/2;
+  const dx = (mx - cx)/cx * -38, dy = (my - cy)/cy * -22;
+  ggX += (dx - ggX)*0.07; ggY += (dy - ggY)*0.07;
+  if(ggLogo) ggLogo.style.transform = `translate(calc(-50% + ${ggX}px), calc(-50% + ${ggY}px))`;
+  requestAnimationFrame(ggRaf);
+})();
+
+/* ---- SCROLL REVEAL ---- */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, {threshold: 0.08});
+function initReveal(){
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.remove('on'); obs.observe(el); });
+}
+initReveal();
+
+/* ---- NAV COLOR THEME ---- */
+// Pages with dark background need light nav text
+const darkPages = ['proj-palette','proj-deca','proj-kushima'];
+// Palette has dark bg but gold accent — also needs light
+const nav = document.getElementById('main-nav');
+function updateNavTheme(pageId){
+  if(darkPages.includes(pageId)){
+    nav.classList.add('nav-light');
+  } else {
+    nav.classList.remove('nav-light');
+  }
+}
+
+/* ---- PAGE ROUTER ---- */
+const pages = document.querySelectorAll('.page');
+const navBack = document.getElementById('nav-back');
+const projPages = ['proj-palette','proj-elyon','proj-deca','proj-ethik','proj-kushima','proj-horschamp'];
+
+function goPage(id, scrollTo) {
+  pages.forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if(target){
+    target.classList.add('active');
+    window.scrollTo(0, 0);
+
+    // back button visibility
+    navBack.style.display = (id !== 'home') ? 'flex' : 'none';
+
+    // nav color adaptation
+    updateNavTheme(id);
+
+    // Force ALL reveals visible immediately on non-home pages
+    // (IntersectionObserver doesn't fire reliably on page switches)
+    setTimeout(() => {
+      target.querySelectorAll('.reveal').forEach(el => {
+        el.classList.add('on');
+      });
+    }, 50);
+
+    // scroll to anchor
+    if(scrollTo){
+      setTimeout(() => {
+        const el = document.getElementById(scrollTo);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      }, 120);
+    }
+  }
+  return false;
+}
+
+// intercept all nav clicks
+document.querySelectorAll('a[onclick^="goPage"]').forEach(a => {
+  a.addEventListener('click', e => e.preventDefault());
+});
+</script>
+</body>
+</html>
